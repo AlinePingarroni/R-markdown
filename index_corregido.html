@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Unidad 2 Buenas prácticas y reproducibilidad</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Aline Pingarroni" />
+    <meta name="date" content="2025-08-27" />
+    <script src="assets/libs/header-attrs-2.29/header-attrs.js"></script>
+    <link rel="stylesheet" href="assets/css/rutgers-rmarkdown.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/rutgers-fonts_og.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Unidad 2 Buenas prácticas y reproducibilidad
+]
+.author[
+### Aline Pingarroni
+]
+.date[
+### 27 August 2025
+]
+
+---
+
+
+class: center, middle, inverse, title-slide
+
+# Buenas prácticas
+## Documentación y Proyectos
+### Dra. Aline Pingarroni
+Este documento fue compilado hoy.  
+Today is 2025-08-27. 
+---
+.center[![](assets/img/meme_documentacion.jpg)]
+---
+##Documentación
+Escriba códigos para personas, no para computadoras (Documenta qué hace y por qué). Se coherente en la nomenclatura, indentación y otros aspectos del estilo.
+.content-box-gray[
+- *Autor (author)*: Su nombre
+- *Dia (date)*: Fecha de creación
+- *Paquetes (packages)*
+- *Directorio de trabajo (Working directory)*: En que carpeta se encuentra tu datos y programa.
+- *Información descriptiva del programa (Description)*: ¿Para qué sirve el programa? Ej: El siguiente programa realiza la suma de dos numeros enteros a partir de la entrada del usuario y posteriormente la imprime en pantalla.
+- *Usage* ¿Cómo se utiliza?
+- *Argumentos (Arguments)*
+  - *Información de entrada (Data Inputs)*: Ej: Solo numeros enteros (sin decimales).
+  - *Información de salida (Outpus)*: Graficas, figuras, tablas, etc.
+]
+
+---
+# Proyectos
+.center[![](assets/img/Proyecto.jpg)]
+---
+## ¿Por qué usar *Projectos*?
+
+- Organizan el trabajo por proyecto (un `.Rproj` = un proyecto).
+
+- Fijan **directorio de trabajo** de forma estable (no más `setwd()` manual).
+
+- Facilitan **rutas relativas**, control de versiones y portabilidad.
+
+- Base para **reproducibilidad** (datos, código, resultados y ambiente juntos).
+
+---
+# Estructura recomendada
+.center[
+  &lt;img src="assets/img/Estructura_Proyecto_c.jpg" width="400" height="500"&gt;
+]
+---
+
+# ¿Qué es GitHub?
+
+- Es una **plataforma en la nube** para proyectos que usan Git.  
+- Funciona como un **espacio de trabajo colaborativo**.  
+- Piensa en GitHub como un **Google Drive especializado** en código, datos y documentos reproducibles.  
+.center[
+  &lt;img src="assets/img/github-logo-vector.png"&gt;
+]
+---
+
+# ¿Qué permite hacer?
+
+1. **Guardar tu proyecto en línea**  
+   - Acceso desde cualquier lugar.  
+   - Respaldo de tu trabajo.  
+
+2. **Colaborar con otras personas**  
+   - Varios investigadores/estudiantes pueden editar el mismo proyecto.  
+   - Cada quien trabaja en su propia rama y luego integra cambios.  
+
+3. **Historial y transparencia**  
+   - Registro de cambios: qué, cuándo y quién los hizo.  
+
+---
+# Ejemplo en investigación
+
+Imagina un proyecto de genómica:
+
+- Subes código en R, scripts de análisis a GitHub.  
+- Tus colaboradorxs clonan el repositorio, trabajan en ramas y envían sus aportes.  
+- Tú revisas con **Pull Requests** y decides qué integrar.  
+- Al final, el informe se publica automáticamente como página web con **GitHub Pages**.  
+
+---
+#**GitHub = la nube y red social de proyectos.**  
+- Facilita:  
+  
+  - 💾 Guardar
+  
+  - 🤝 Colaborar  
+  
+  - 📜 Documentar 
+  
+  - ⚡ Automatizar  
+  
+  - 🌍 Compartir  
+  
+---
+
+
+class: center, middle, inverse, title-slide
+
+# Introducción a R Markdown
+## Documentos dinámicos y reproducibles
+### Dra. Aline Pingarroni
+Este documento fue compilado hoy.  
+Today is 2025-08-27. 
+---
+
+# Créditos
+
+Esta lección fue traducida y modificada del material creado por:
+- Garrett Grolemund y Ulrik Lyngs— [webinar de RStudio](https://github.com/garrettgman/webinars/tree/master/12-Getting-started-with-R-Markdown)
+
+---
+
+class: inverse, center, middle
+
+# Motivación
+
+---
+
+&lt;iframe width="1300" height="600" src="https://www.youtube.com/embed/s3JldKoA0zw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen&gt;&lt;/iframe&gt;
+
+Crédito: [Ignasi Bartomeus, PhD](https://bartomeuslab.com/)
+
+---
+
+# ¿Cómo puedes reproducir resultados?
+
+.center[![](assets/img/ctrlcctrlv.png)]
+
+---
+
+# ¿Qué necesitamos para hacer investigación reproducible?
+
+- Algo que integre texto, figuras y código (p. ej., `R`, `Python`).
+- Algo que pueda editarse y actualizarse continuamente (documentos vivos o dinámicos).
+- Algo que funcione con control de versiones (Git).
+
+---
+
+.center[![](assets/img/trio.jpg)]
+
+---
+
+# ¿Qué es R Markdown?
+
+- R Markdown es un tipo flexible de documento que permite combinar código ejecutable (R u otros lenguajes) y su salida con texto en un mismo archivo.  
+- Estos documentos se pueden convertir fácilmente a múltiples formatos de salida estáticos o dinámicos, como PDF (`.pdf`), Word (`.docx`) y HTML (`.html`).
+
+.center[&lt;img src="assets/img/rmarkdown.png" width="35%"/&gt;]
+
+---
+
+# Beneficios
+
+- Favorece fuertemente la **reproducibilidad**.
+- Facilita corregir errores y **volver a compilar** el informe sin modificar manualmente resultados.
+- Orden y organización.
+- Contribuye al trabajo en equipo.
+
+.center[&lt;img src="assets/img/reproducibility_court.png" width="70%"/&gt;]
+
+---
+
+# Otra ventaja
+
+- Es una forma sencilla de dar formato a texto.  
+- Principalmente **texto plano** con algunos símbolos.
+
+.center[![](assets/img/md.png)]
+
+---
+
+# Flujo de trabajo en R Markdown
+
+.center[![](assets/img/rmarkdown_workflow.png)]
+
+---
+
+# Estructura de un documento R Markdown
+
+.center[![](assets/img/rmd_struc.png)]
+
+---
+
+class: inverse, center, middle
+
+# Partes de un documento R Markdown
+En R Markdown todo es texto… hasta que se demuestre lo contrario
+
+.center[![](assets/img/Caso_cerrado.jpg)]
+
+---
+
+.center[![](assets/img/3components.png)]
+
+---
+
+.center[![](assets/img/3componentson.png)]
+
+---
+
+# Encabezado (YAML)
+
+- Es el bloque de metadatos al inicio del `.Rmd` con información clave del documento.
+- **YAML** (*YAML Ain’t Markup Language*) es un formato de datos estructurados, legible por humanos.
+- En R Markdown se usa para el *front matter* (título, autoría, salida, etc.).
+- YAML también se usa en otros contextos (configuración de Python, GitHub Actions, etc.).
+
+.center[![](assets/img/Frontmatter.png)]
+
+---
+
+# Chunk (bloque de código)
+
+Un **chunk** es una sección donde se escribe código ejecutable (usualmente en R, pero puede ser de otros lenguajes).
+
+- Está delimitado por marcas especiales, lo que lo distingue del texto normal.
+- Se puede evaluar de forma independiente y tiene opciones propias (`echo`, `eval`, etc.).
+
+.center[![](assets/img/Chunk.png)]
+
+---
+
+# Opciones para cada parte
+## Cuerpo del texto
+
+.center[![](assets/img/rmd_struc_markdown.png)]
+
+---
+
+# Texto plano
+
+.center[![](assets/img/text.png)]
+
+---
+
+# Listas
+
+.center[![](assets/img/lists.png)]
+
+---
+
+# Hipervínculos
+
+.center[![](assets/img/url.png)]
+
+---
+
+# Ecuaciones en línea
+
+.center[![](assets/img/eqns.png)]
+
+---
+
+# Bloques de ecuaciones
+
+.center[![](assets/img/eqns2.png)]
+
+---
+
+# Imágenes
+
+.center[![](assets/img/images.png)]
+
+---
+
+# Tablas (Markdown)
+
+| header A | header B |
+|---------:|:---------|
+|     data | data     |
+
+*Puede ser tedioso… existe un generador útil:*  
+[Generador de tablas en Markdown](https://www.tablesgenerator.com/markdown_tables)
+
+---
+
+# Tablas (guía rápida)
+
+.center[![](assets/img/refguide.png)]
+
+---
+
+class: inverse, center, middle
+
+## Código, figuras y tablas
+
+---
+
+# Incluir código
+
+.center[![](assets/img/embed.png)]
+
+---
+
+# Código en línea
+
+.center[![](assets/img/inline.png)]
+
+---
+
+# Opciones de chunk
+
+.center[![](assets/img/chunk_options.png)]
+
+---
+
+# `echo = FALSE`
+
+Oculta el **código**, pero muestra el **resultado**.
+
+.center[![](assets/img/echo.png)]
+
+---
+
+.center[![](assets/img/echo2.png)]
+
+---
+
+# `eval = FALSE`
+
+El código **no se ejecuta**, solo se muestra como texto.
+
+.center[![](assets/img/eval.png)]
+
+---
+
+# Tamaño de figuras
+
+.center[![](assets/img/figheightfigwidth.png)]
+
+---
+
+# `message = FALSE`
+
+.center[![](assets/img/message.png)]
+
+---
+
+# Establecer opciones por defecto
+
+
+``` r
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+---
+# Mágia de Rmarkdown
+
+.center[![](assets/img/output_formats.png)]
+---
+
+class: title-slide-final, middle
+
+# Vamos a R
+
+.center[![](assets/img/MotivationalBeliveU.png)]
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+"highlightStyle": "github",
+"highlightLines": true,
+"countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
